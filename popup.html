@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mayari</title> <!-- Updated Title -->
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <!-- NEW VIBRANT HEADER -->
+  <header class="app-header">
+    <div class="header-branding">
+      <h1>🌙 Mayari</h1>
+      <p class="subtitle">Your midnight study guardian</p>
+    </div>
+    <button id="settingsToggle" class="icon-btn" title="Settings" aria-label="Settings">&#9881;</button>
+  </header>
+
+  <section id="settingsPanel" class="settings-panel hidden">
+    <label for="canvasUrl">Canvas URL</label>
+    <input
+      type="url"
+      id="canvasUrl"
+      placeholder="https://canvas.instructure.com"
+      autocomplete="off"
+    />
+
+    <label for="apiToken">API Token</label>
+    <input
+      type="password"
+      id="apiToken"
+      placeholder="Personal access token"
+      autocomplete="off"
+    />
+
+    <div class="settings-actions">
+      <button id="saveSettings" class="primary">Save</button>
+      <button id="clearSettings" class="ghost">Clear</button>
+    </div>
+    <p class="hint">
+      Get a token from Canvas: Account &rarr; Settings &rarr; New Access Token.
+    </p>
+  </section>
+
+  <section class="toolbar">
+    <button id="syncBtn" class="primary full-width">Sync</button>
+    <p id="lastSync" class="last-sync"></p>
+  </section>
+
+  <section id="status" class="status hidden"></section>
+
+  <!-- Tab Navigation -->
+  <nav class="tabs-nav">
+    <button id="tab1Btn" class="tab-btn active" data-tab="1">📋 Assignments</button>
+    <button id="tab2Btn" class="tab-btn" data-tab="2">🔔 Notifications</button>
+    <button id="tab3Btn" class="tab-btn" data-tab="3">📚 Classes</button>
+  </nav>
+
+  <!-- Page 1: Assignments -->
+  <main id="page1" class="tab-page active">
+    <!-- Summary Cards -->
+    <div class="summary-cards">
+      <div class="summary-card due-today">
+        <div class="summary-number" id="dueTodayCount">0</div>
+        <div class="summary-label">Due Today</div>
+      </div>
+      <div class="summary-card due-week">
+        <div class="summary-number" id="dueWeekCount">0</div>
+        <div class="summary-label">This Week</div>
+      </div>
+      <div class="summary-card overdue">
+        <div class="summary-number" id="overdueCount">0</div>
+        <div class="summary-label">Overdue</div>
+      </div>
+    </div>
+
+    <!-- Filter Buttons -->
+    <div class="filter-buttons">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="today">Today</button>
+      <button class="filter-btn" data-filter="week">This Week</button>
+      <button class="filter-btn" data-filter="overdue">Overdue</button>
+    </div>
+
+    <!-- Deadlines List -->
+    <div id="deadlineContainer" class="deadline-container">
+      <ul id="deadlineList" class="deadline-list"></ul>
+      <p id="emptyState" class="empty-state hidden">
+        No upcoming deadlines. Click <strong>Sync Deadlines</strong> to fetch from Canvas.
+      </p>
+    </div>
+  </main>
+
+  <!-- Page 2: Notifications & Announcements -->
+  <main id="page2" class="tab-page hidden">
+    <div id="notificationsToolbar" class="notifications-toolbar hidden">
+      <button id="markAllRead" class="ghost">Mark all as read</button>
+    </div>
+    <div id="announcementsList" class="announcements-list"></div>
+    <p id="emptyAnnouncements" class="empty-state hidden">
+      No announcements yet.
+    </p>
+  </main>
+
+  <!-- Page 3: Classes & Meeting Links -->
+  <main id="page3" class="tab-page hidden">
+    <button id="addClassToggle" class="primary full-width">+ Add Class</button>
+    <div id="classFormContainer" class="classes-input-container hidden">
+      <input type="text" id="classInput" class="class-input" placeholder="Subject name (e.g., Math 101)">
+      <input type="url" id="meetingLink" class="class-input" placeholder="Meeting link (e.g., Google Meet URL)">
+      <select id="meetingType" class="class-input">
+        <option value="google-meet">Google Meet</option>
+        <option value="zoom">Zoom</option>
+        <option value="teams">Microsoft Teams</option>
+        <option value="other">Other Link</option>
+      </select>
+      <label class="days-label">Days</label>
+      <div class="days-picker" id="daysPicker">
+        <button type="button" class="day-btn" data-day="mon">Mon</button>
+        <button type="button" class="day-btn" data-day="tue">Tue</button>
+        <button type="button" class="day-btn" data-day="wed">Wed</button>
+        <button type="button" class="day-btn" data-day="thu">Thu</button>
+        <button type="button" class="day-btn" data-day="fri">Fri</button>
+        <button type="button" class="day-btn" data-day="sat">Sat</button>
+      </div>
+      <input type="time" id="classTime" class="class-input">
+      <div class="class-form-actions">
+        <button id="addClass" class="primary">Save Class</button>
+        <button id="cancelClassForm" class="ghost">Cancel</button>
+      </div>
+    </div>
+    <h2 id="classesSectionHeader" class="classes-section-header hidden">Upcoming Classes</h2>
+    <div id="classList" class="classes-list"></div>
+    <p id="emptyClasses" class="empty-state hidden">
+      No classes added yet. Add your first class above.
+    </p>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>
